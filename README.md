@@ -2,7 +2,7 @@
 
 Public static site with the legal information of the
 [Nekropys](https://github.com/DigitalHeritage-Lab/Nekropys) app
-(private repository). English only.
+(private repository), in English and Ukrainian.
 
 ## Pages
 
@@ -11,6 +11,10 @@ Public static site with the legal information of the
 | `index.html` | Landing with links |
 | `privacy-en.html` | Privacy Policy |
 | `terms-en.html` | Terms of Use |
+| `privacy.html` | Privacy Policy in Ukrainian |
+| `terms.html` | Terms of Use in Ukrainian |
+
+The app opens the page in its own language, so keep the file names.
 
 ## Deploy
 

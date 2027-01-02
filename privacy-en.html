@@ -37,16 +37,29 @@
 
       <h2>1. Data we collect</h2>
       <ul>
-        <li><strong>Account data (Firebase Authentication):</strong> e-mail
-        address, authentication identifiers from Google or Apple sign-in,
-        e-mail verification status.</li>
+        <li><strong>Account data (Supabase):</strong> e-mail address and its
+        verification status.</li>
         <li><strong>Profile data (Supabase):</strong> display name, username,
         phone number and bio that you enter yourself.</li>
         <li><strong>User content:</strong> grave records you digitize (names,
         dates, epitaphs, cemetery, photos) and their moderation status.</li>
-        <li><strong>Location:</strong> GPS coordinates only when you explicitly
-        tap "Get GPS" or pick a point on the map while digitizing a grave. We
-        never track your location in the background.</li>
+        <li><strong>Location:</strong> GPS coordinates when, while digitizing a
+        grave, you photograph the headstone with the App's camera, tap the
+        button that finds your coordinates or pick a point on the map. If you
+        choose a photo from the gallery, we read the coordinates stored in it.
+        When you open the map or search for cemeteries nearby, your location is
+        needed to show the nearest ones; we do not store it. We never track your
+        location in the background.</li>
+        <li><strong>Data about the headstone photo:</strong> GPS position and
+        accuracy, date and time it was taken, camera model and the software used
+        to edit it. We need them to check that the photo was taken at the chosen
+        cemetery. The photo itself is uploaded without this metadata. We also
+        keep a digital fingerprint of the photo to find its copies at other
+        cemeteries.</li>
+        <li><strong>On-site confirmation:</strong> if you confirm someone else's
+        record while standing next to the grave, we compare your photo and
+        location with the record. We do not store the photo or the coordinates,
+        only the fact that you confirmed the record.</li>
         <li><strong>Notifications:</strong> Firebase Cloud Messaging token and
         your alert preference, used to inform you about moderation and OCR
         results.</li>
@@ -63,6 +76,7 @@
         <li>To create and secure your account.</li>
         <li>To store and display digitized graves and cemeteries.</li>
         <li>To moderate content and run OCR on headstone photos.</li>
+        <li>To check that a headstone photo matches the chosen cemetery.</li>
         <li>To send moderation and OCR notifications (if enabled).</li>
         <li>To ensure security, prevent abuse and improve the App.</li>
       </ul>
@@ -75,9 +89,9 @@
       <p>We do not sell your data. Data is processed by our infrastructure
       providers acting on our behalf:</p>
       <ul>
-        <li>Google Firebase (authentication, push, crash reports, analytics).</li>
-        <li>Supabase (database and file storage for profiles, graves and
-        photos).</li>
+        <li>Google Firebase (push, crash reports, analytics).</li>
+        <li>Supabase (account sign-in, database and file storage for profiles,
+        graves and photos).</li>
       </ul>
 
       <p>Grave records you publish are visible to other users of the App by
@@ -86,6 +100,15 @@
       <h2>4. Retention and deletion</h2>
       <ul>
         <li>Account and profile data is kept while your account exists.</li>
+        <li>We erase the GPS coordinates of the photo as soon as the grave record
+        is saved. The GPS accuracy and the distance from the photo to the
+        cemetery remain. If the record is not saved, the data about the photo is
+        erased after 30 days.</li>
+        <li>The date of the photo, the camera model and the editing software are
+        visible only to moderators. They are kept with the record and erased if
+        you delete your account.</li>
+        <li>The log of photo checks is kept for 90 days. It contains no
+        coordinates, only the distance to the cemetery.</li>
         <li>You can delete your account at any time:
         <strong>Profile → Delete account</strong>. Deletion removes your
         profile and unlinks your content from your identity; already published
