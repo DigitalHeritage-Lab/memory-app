@@ -1,7 +1,7 @@
-# MemoryMap — Legal Pages
+# Nekropys — Legal Pages
 
 Public static site with the legal information of the
-[MemoryMap](https://github.com/DigitalHeritage-Lab/MemoryMap) app
+[Nekropys](https://github.com/DigitalHeritage-Lab/Nekropys) app
 (private repository). English only.
 
 ## Pages
